@@ -37,6 +37,7 @@ import VisitPage from "./pages/VisitPage.tsx";
 import SurveyPage from "./pages/SurveyPage.tsx";
 import EventSignupPage from "./pages/EventSignupPage.tsx";
 import BlessingHomeSignupPage from "./pages/BlessingHomeSignupPage.tsx";
+import ChristmasSundaySignupPage from "./pages/ChristmasSundaySignupPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -82,6 +83,7 @@ const App = () => (
           <Route path="/survey" element={<SurveyPage />} />
           <Route path="/events/team-building-signup" element={<EventSignupPage />} />
           <Route path="/events/blessing-home-signup" element={<BlessingHomeSignupPage />} />
+          <Route path="/events/christmas-registration" element={<ChristmasSundaySignupPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

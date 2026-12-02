@@ -326,6 +326,7 @@ export type Database = {
           confirm_name: string
           consents: NonNullable<Json>
           created_at: string
+          event_details: NonNullable<Json>
           event_name: string
           grade: string | null
           group_level: string | null
@@ -356,6 +357,7 @@ export type Database = {
           confirm_name: string
           consents?: NonNullable<Json>
           created_at?: string
+          event_details?: NonNullable<Json>
           event_name?: string
           grade?: string | null
           group_level?: string | null
@@ -385,6 +387,7 @@ export type Database = {
           confirm_name?: string
           consents?: NonNullable<Json>
           created_at?: string
+          event_details?: NonNullable<Json>
           event_name?: string
           grade?: string | null
           group_level?: string | null

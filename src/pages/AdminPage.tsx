@@ -11,6 +11,7 @@ import { Trash2, Plus, X, Lock, Upload, Edit2, Music, Video, BookOpen, DollarSig
 import { useToast } from '@/hooks/use-toast';
 import YouthAdmin from '@/components/admin/YouthAdmin';
 import PastoralAdmin from '@/components/admin/PastoralAdmin';
+import EventAdmin from '@/components/admin/EventAdmin';
 import { setPastoralPassword } from '@/lib/pastoral';
 
 interface LinkItem { title: string; url: string; }
@@ -689,6 +690,9 @@ function AdminDashboard() {
             <TabsTrigger value="youth" className="flex items-center gap-1">
               <Users className="h-4 w-4" /> 青少年事工
             </TabsTrigger>
+            <TabsTrigger value="events" className="flex items-center gap-1">
+              <ClipboardList className="h-4 w-4" /> 活动报名
+            </TabsTrigger>
           </TabsList>
 
           {/* ── Youth Ministry Tab ── */}
@@ -698,6 +702,10 @@ function AdminDashboard() {
 
           <TabsContent value="youth">
             <YouthAdmin />
+          </TabsContent>
+
+          <TabsContent value="events">
+            <EventAdmin />
           </TabsContent>
 
 

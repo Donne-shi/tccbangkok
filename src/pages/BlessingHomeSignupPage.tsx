@@ -39,7 +39,7 @@ function SignupForm() {
   const [f, setF] = useState({
     student_name_zh: '', student_name_en: '', grade: '', phone: '',
     guardian_name: '', guardian_phone: '',
-    backup_contact_name: '',
+    backup_contact_name: '', backup_contact_phone: '',
     has_special_notes: 'no', special_notes: '',
   });
   const [roles, setRoles] = useState<string[]>([]);
@@ -81,7 +81,8 @@ function SignupForm() {
       phone: f.phone.trim().slice(0, 50),
       guardian_name: f.guardian_name.trim().slice(0, 100),
       guardian_phone: f.guardian_phone.trim().slice(0, 50),
-      backup_contact_name: f.backup_contact_name.trim().slice(0, 200) || null,
+      backup_contact_name: f.backup_contact_name.trim().slice(0, 100) || null,
+      backup_contact_phone: f.backup_contact_phone.trim().slice(0, 50) || null,
       has_special_notes: f.has_special_notes === 'yes',
       special_notes: f.has_special_notes === 'yes' ? f.special_notes.trim().slice(0, 2000) : null,
       service_roles: roles,
@@ -185,8 +186,11 @@ function SignupForm() {
                 <div><Label>家长联系电话 *</Label><Input value={f.guardian_phone} onChange={e => set('guardian_phone', e.target.value)} maxLength={50} /></div>
               </div>
               <div>
-                <Label>紧急联系人姓名及电话（如与家长不同）</Label>
-                <Input value={f.backup_contact_name} onChange={e => set('backup_contact_name', e.target.value)} maxLength={200} placeholder="例如：张叔叔 08x-xxx-xxxx" />
+                <Label>紧急联系人（如与家长不同）</Label>
+                <div className="grid sm:grid-cols-2 gap-4 mt-2">
+                  <Input aria-label="紧急联系人姓名" placeholder="姓名" value={f.backup_contact_name} onChange={e => set('backup_contact_name', e.target.value)} maxLength={100} />
+                  <Input aria-label="紧急联系人电话" placeholder="电话" value={f.backup_contact_phone} onChange={e => set('backup_contact_phone', e.target.value)} maxLength={50} />
+                </div>
               </div>
             </div>
 

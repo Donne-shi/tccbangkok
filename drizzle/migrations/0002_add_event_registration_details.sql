@@ -1,0 +1,1 @@
+ALTER TABLE public.event_registrations ADD COLUMN IF NOT EXISTS event_details jsonb NOT NULL DEFAULT '{}'::jsonb;
