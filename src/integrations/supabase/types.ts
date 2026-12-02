@@ -19,19 +19,20 @@ export type Database = {
           created_at: string
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           key: string
           updated_at?: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           created_at?: string
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -111,6 +112,7 @@ export type Database = {
           vision_alignment: number | null
           welcome_atmosphere: number | null
         }
+        ComputedFields: never
         Insert: {
           additional_comments?: string | null
           age_group?: string | null
@@ -279,6 +281,7 @@ export type Database = {
           updated_at: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           audio_url?: string | null
           author?: string
@@ -321,7 +324,7 @@ export type Database = {
           carpool_parent_name: string | null
           carpool_parent_phone: string | null
           confirm_name: string
-          consents: Json
+          consents: NonNullable<Json>
           created_at: string
           event_name: string
           grade: string | null
@@ -333,7 +336,7 @@ export type Database = {
           phone: string
           relation: string | null
           relation_other: string | null
-          service_roles: Json
+          service_roles: NonNullable<Json>
           special_notes: string | null
           status: string
           student_name_en: string | null
@@ -341,6 +344,7 @@ export type Database = {
           transport_option: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           age?: number | null
@@ -350,7 +354,7 @@ export type Database = {
           carpool_parent_name?: string | null
           carpool_parent_phone?: string | null
           confirm_name: string
-          consents?: Json
+          consents?: NonNullable<Json>
           created_at?: string
           event_name?: string
           grade?: string | null
@@ -362,7 +366,7 @@ export type Database = {
           phone: string
           relation?: string | null
           relation_other?: string | null
-          service_roles?: Json
+          service_roles?: NonNullable<Json>
           special_notes?: string | null
           status?: string
           student_name_en?: string | null
@@ -379,7 +383,7 @@ export type Database = {
           carpool_parent_name?: string | null
           carpool_parent_phone?: string | null
           confirm_name?: string
-          consents?: Json
+          consents?: NonNullable<Json>
           created_at?: string
           event_name?: string
           grade?: string | null
@@ -391,7 +395,7 @@ export type Database = {
           phone?: string
           relation?: string | null
           relation_other?: string | null
-          service_roles?: Json
+          service_roles?: NonNullable<Json>
           special_notes?: string | null
           status?: string
           student_name_en?: string | null
@@ -410,6 +414,7 @@ export type Database = {
           id: string
           note: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor?: string | null
@@ -456,7 +461,7 @@ export type Database = {
           payment_method: string | null
           payment_note: string | null
           purpose: string
-          receipt_urls: Json
+          receipt_urls: NonNullable<Json>
           reject_reason: string | null
           rejected_at: string | null
           rejected_by: string | null
@@ -466,6 +471,7 @@ export type Database = {
           submitter_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           approver1_at?: string | null
@@ -485,7 +491,7 @@ export type Database = {
           payment_method?: string | null
           payment_note?: string | null
           purpose: string
-          receipt_urls?: Json
+          receipt_urls?: NonNullable<Json>
           reject_reason?: string | null
           rejected_at?: string | null
           rejected_by?: string | null
@@ -514,7 +520,7 @@ export type Database = {
           payment_method?: string | null
           payment_note?: string | null
           purpose?: string
-          receipt_urls?: Json
+          receipt_urls?: NonNullable<Json>
           reject_reason?: string | null
           rejected_at?: string | null
           rejected_by?: string | null
@@ -536,6 +542,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string
@@ -564,6 +571,7 @@ export type Database = {
           updated_at: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -590,6 +598,7 @@ export type Database = {
           staff_role: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -619,6 +628,7 @@ export type Database = {
           person_id: string
           relationship: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           household_id: string
@@ -678,6 +688,7 @@ export type Database = {
           updated_at: string
           wechat: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           agrees_confession?: string | null
@@ -750,6 +761,7 @@ export type Database = {
           previous_status: string | null
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           changed_by?: string | null
           created_at?: string
@@ -802,6 +814,7 @@ export type Database = {
           updated_at: string
           wechat: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           application_id?: string | null
@@ -883,6 +896,7 @@ export type Database = {
           updated_at: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description_en?: string
@@ -950,6 +964,7 @@ export type Database = {
           updated_at: string
           wechat: string | null
         }
+        ComputedFields: never
         Insert: {
           agrees_confession?: string | null
           agrees_covenant?: boolean
@@ -1028,6 +1043,7 @@ export type Database = {
           previous_status: string | null
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           changed_by?: string | null
           created_at?: string
@@ -1077,6 +1093,7 @@ export type Database = {
           person_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           application_id?: string | null
           approved_at?: string | null
@@ -1154,6 +1171,7 @@ export type Database = {
           user_id: string | null
           wechat: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           baptism_church?: string | null
@@ -1239,6 +1257,7 @@ export type Database = {
           updated_at: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           audio_url?: string | null
           created_at?: string
@@ -1295,6 +1314,7 @@ export type Database = {
           video_links: Json | null
           year: number
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -1335,6 +1355,7 @@ export type Database = {
           reimbursement_status: string
           visit_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -1374,6 +1395,7 @@ export type Database = {
           person_id: string
           visit_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1414,6 +1436,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -1452,6 +1475,7 @@ export type Database = {
           visitor_id: string | null
           visitor_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1505,6 +1529,7 @@ export type Database = {
           visit_time: string | null
           visit_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           follow_up_completed_at?: string | null
@@ -1581,6 +1606,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -1624,16 +1650,17 @@ export type Database = {
           guardian_name: string | null
           guardian_relation: string | null
           id: string
-          interests: Json
+          interests: NonNullable<Json>
           interests_other: string | null
           mentor: string | null
           nickname: string | null
           person_id: string | null
           profile_status: string
           school: string | null
-          service_interests: Json
+          service_interests: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attendance?: string | null
           birth_date?: string | null
@@ -1656,14 +1683,14 @@ export type Database = {
           guardian_name?: string | null
           guardian_relation?: string | null
           id?: string
-          interests?: Json
+          interests?: NonNullable<Json>
           interests_other?: string | null
           mentor?: string | null
           nickname?: string | null
           person_id?: string | null
           profile_status?: string
           school?: string | null
-          service_interests?: Json
+          service_interests?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -1688,14 +1715,14 @@ export type Database = {
           guardian_name?: string | null
           guardian_relation?: string | null
           id?: string
-          interests?: Json
+          interests?: NonNullable<Json>
           interests_other?: string | null
           mentor?: string | null
           nickname?: string | null
           person_id?: string | null
           profile_status?: string
           school?: string | null
-          service_interests?: Json
+          service_interests?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: [
@@ -1720,7 +1747,7 @@ export type Database = {
           admin_notes: string | null
           age: number | null
           agree_training: boolean
-          available_times: Json
+          available_times: NonNullable<Json>
           available_times_other: string | null
           baptized: string | null
           church_relation: string | null
@@ -1728,7 +1755,7 @@ export type Database = {
           commit_half_year: string | null
           contact: string
           created_at: string
-          desired_roles: Json
+          desired_roles: NonNullable<Json>
           experience_detail: string | null
           faith_years: string | null
           full_name: string
@@ -1737,16 +1764,17 @@ export type Database = {
           id: string
           monthly_frequency: string | null
           motivation: string | null
-          skill_areas: Json
+          skill_areas: NonNullable<Json>
           skill_areas_other: string | null
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           age?: number | null
           agree_training?: boolean
-          available_times?: Json
+          available_times?: NonNullable<Json>
           available_times_other?: string | null
           baptized?: string | null
           church_relation?: string | null
@@ -1754,7 +1782,7 @@ export type Database = {
           commit_half_year?: string | null
           contact?: string
           created_at?: string
-          desired_roles?: Json
+          desired_roles?: NonNullable<Json>
           experience_detail?: string | null
           faith_years?: string | null
           full_name: string
@@ -1763,7 +1791,7 @@ export type Database = {
           id?: string
           monthly_frequency?: string | null
           motivation?: string | null
-          skill_areas?: Json
+          skill_areas?: NonNullable<Json>
           skill_areas_other?: string | null
           status?: string
           updated_at?: string
@@ -1772,7 +1800,7 @@ export type Database = {
           admin_notes?: string | null
           age?: number | null
           agree_training?: boolean
-          available_times?: Json
+          available_times?: NonNullable<Json>
           available_times_other?: string | null
           baptized?: string | null
           church_relation?: string | null
@@ -1780,7 +1808,7 @@ export type Database = {
           commit_half_year?: string | null
           contact?: string
           created_at?: string
-          desired_roles?: Json
+          desired_roles?: NonNullable<Json>
           experience_detail?: string | null
           faith_years?: string | null
           full_name?: string
@@ -1789,7 +1817,7 @@ export type Database = {
           id?: string
           monthly_frequency?: string | null
           motivation?: string | null
-          skill_areas?: Json
+          skill_areas?: NonNullable<Json>
           skill_areas_other?: string | null
           status?: string
           updated_at?: string
