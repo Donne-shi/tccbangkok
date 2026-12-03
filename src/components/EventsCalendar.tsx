@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { translations, t } from '@/i18n/translations';
+import { Button } from '@/components/ui/button';
 import { Clock, CalendarDays, Sparkles, Star } from 'lucide-react';
 import { Calendar } from '@/components/ui/calendar';
 import { feasts2026, type Feast } from '@/data/feasts';
@@ -23,6 +25,11 @@ function sameDay(a: Date, b: Date) {
 export default function EventsCalendar() {
   const { language } = useLanguage();
   const events = translations.events;
+  const christmasInvite = {
+    zh: { title: '2026圣诞主日', detail: '12月13日｜上午9:00—下午13:00｜欢迎与家人朋友一同参加', action: '立即报名' },
+    en: { title: '2026 Christmas Sunday', detail: 'December 13｜9:00 AM–1:00 PM｜Bring your family and friends', action: 'Register' },
+    th: { title: 'นมัสการวันคริสต์มาส 2026', detail: '13 ธันวาคม｜09:00–13:00｜ยินดีต้อนรับทุกครอบครัวและเพื่อน ๆ', action: 'ลงทะเบียน' },
+  }[language];
 
   const [month, setMonth] = useState<Date>(new Date(2026, new Date().getMonth(), 1));
   const [selected, setSelected] = useState<Date | undefined>();
@@ -66,6 +73,16 @@ export default function EventsCalendar() {
         <p className="text-muted-foreground text-center mb-12 max-w-xl mx-auto">
           {t(events.subtitle, language)}
         </p>
+
+        <div className="mb-14 flex flex-col gap-4 border-y border-border py-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 className="font-heading text-lg font-semibold text-foreground">{christmasInvite.title}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{christmasInvite.detail}</p>
+          </div>
+          <Button asChild className="shrink-0">
+            <Link to="/events/christmas-registration">{christmasInvite.action}</Link>
+          </Button>
+        </div>
 
         {/* Weekly schedule */}
         <h3 className="font-heading text-2xl font-bold text-foreground mb-6">

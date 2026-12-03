@@ -11,6 +11,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { CalendarCheck, CheckCircle2, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { validateChristmasAttendanceCounts } from '@/lib/christmasRegistration';
 
 export const CHRISTMAS_SUNDAY_EVENT = '曼谷三一社区教会｜2026圣诞主日';
 
@@ -44,13 +45,12 @@ function SignupForm() {
       toast({ title: '请填写手机号码或 LINE 账号', variant: 'destructive' });
       return;
     }
-    const adultCount = Number(adults);
-    const childCount = Number(children);
-    if (!Number.isInteger(adultCount) || adultCount < 1) {
+    const countError = validateChristmasAttendanceCounts(adults, children);
+    if (countError === 'adult-count') {
       toast({ title: '成人总人数至少为 1 人（含本人）', variant: 'destructive' });
       return;
     }
-    if (!Number.isInteger(childCount) || childCount < 0) {
+    if (countError === 'child-count') {
       toast({ title: '儿童人数请填写 0 或以上的整数', variant: 'destructive' });
       return;
     }
@@ -69,8 +69,8 @@ function SignupForm() {
       consents: { privacy_notice: true },
       confirm_name: name.trim().slice(0, 100),
       event_details: {
-        adults: adultCount,
-        children: childCount,
+        adults: Number(adults),
+        children: Number(children),
         firstVisit,
         christianity: faith || null,
         inviter: inviter.trim().slice(0, 100) || null,
